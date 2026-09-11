@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejecución asíncrona de JavaScript</title>
+</head>
+
+<body>
+
+    <h1>Ejecución asíncrona de JavaScript (Revisa la consola)</h1>
+
+    <script>
+        console.log("UNO");
+
+        setTimeout(() => { // Esta función se ejecutará después de 2 segundos
+            console.log("DOS");
+        }, 2000);
+
+        console.log("TRES"); // Este aparecerá primero
+    </script>
+<!-- Esto se podría emplear por ejemplo en youtube, como es una peticion muy pesada (debido a la carga de video) 
+podemos hacer que carguen primero los titulos, las minitauras o los comentarios antes que el video -->
+</body>
+
+</html>
+
