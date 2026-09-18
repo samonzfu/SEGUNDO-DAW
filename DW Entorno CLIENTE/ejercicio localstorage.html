@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio localstorage</title>
+</head>
+<body>
+    <h1>Guardar info en el navegador</h1>
+    
+    <form>
+        <input type="text" id="nombre" placeholder="Escribe tu nombre"><br><br>
+        <input type="text" id="apellidos" placeholder="Escribe tus apellidos"><br><br>
+        <input type="number" id="edad" placeholder="Escribe tu edad"><br><br>
+        <input type="date" id="fechaNacimiento"><br><br>
+        
+        <button type="submit">Guardar info</button>
+        <button type="button" id="btnEliminar">Eliminar info</button>
+    </form>
+
+    <!-- Párrafo para mostrar los avisos en lugar de alert -->
+    <p id="resultado"></p>
+
+    <script>
+        const formulario = document.querySelector('form');
+        const elementoResultado = document.getElementById('resultado');
+        const btnEliminar = document.getElementById('btnEliminar');
+
+        // Cargar datos automáticamente al iniciar si ya están guardados
+        window.onload = function() {
+            const datosGuardados = localStorage.getItem("usuario");
+            if (datosGuardados) {
+                const datos = JSON.parse(datosGuardados);
+                document.getElementById("nombre").value = datos.nombre;
+                document.getElementById("apellidos").value = datos.apellidos;
+                document.getElementById("edad").value = datos.edad;
+                document.getElementById("fechaNacimiento").value = datos.fechaNacimiento;
+                elementoResultado.textContent = "Datos cargados desde el almacenamiento local.";
+            }
+        };
+
+        // Guardar info al enviar el formulario (igual que en tu ejercicio de geolocalización)
+        formulario.addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Evita que la página se recargue
+
+            // Agrupamos los datos en un objeto
+            const datos = {
+                nombre: document.getElementById("nombre").value,
+                apellidos: document.getElementById("apellidos").value,
+                edad: document.getElementById("edad").value,
+                fechaNacimiento: document.getElementById("fechaNacimiento").value
+            };
+
+            // Guardamos convirtiendo el objeto a un string JSON
+            localStorage.setItem("usuario", JSON.stringify(datos));
+            
+            elementoResultado.textContent = "¡Datos guardados con éxito!";
+        });
+
+        // Eliminar info al hacer clic en el botón de borrar
+        btnEliminar.addEventListener('click', function() {
+            localStorage.removeItem("usuario");
+
+            // Limpiamos los inputs de la pantalla
+            document.getElementById("nombre").value = "";
+            document.getElementById("apellidos").value = "";
+            document.getElementById("edad").value = "";
+            document.getElementById("fechaNacimiento").value = "";
+
+            elementoResultado.textContent = "¡Datos eliminados del navegador!";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web favorita</title>
+</head>
+<body>
+    <h1>Ventanas emergentes</h1>
+    <form>
+        <label>Introduce la URL de tu web fav.</label>
+        <br>
+        <input id="inputUrl" type="url" id="enlace" placeholder="Introduce el URL">
+    </form>
+    <button onclick="abrirVentana()">Abrir ventana</button>
+    <button onclick="abrirDespues()">Abrir ventana en 3 segs</button>
+
+    <script>
+
+        function abrirVentana(){
+            window.open(document.getElementById("inputUrl").value,"_blank")
+        };
+        // Value - Para sacar EXACTAMENTE lo que ha introducido el usuario
+        //      Sin .value el getelement cogería TODO el input
+        // _Blank es para abrir en una nueva ventana.
+        function abrirDespues(){
+            setTimeout(function(){
+                window.open(document.getElementById("inputUrl").value,"_blank")
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
