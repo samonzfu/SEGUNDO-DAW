@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Geolcalización</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <h1>¿Estás en Valencia?</h1>
+    <form>
+        <label>Latitud</label>
+        <input type="number" id="latitud" name="latitud" step="any" placeholder="Introduce la latitud">
+        <br>
+        <br>
+        <label>Longitud</label>
+        <input type="number" id="longitud" name="longitud" step="any" placeholder="Introduce la longitud">
+        <br>
+        <br>
+        <button type="submit">Enviar ubicación</button>
+    </form>
+    <p id="resultado"></p>
+<script>
+    const formulario = document.querySelector('form');
+    const elementoResultado = document.getElementById('resultado');
+
+    formulario.addEventListener('submit', function(evento){
+        evento.preventDefault(); // Esto hace q la página no se recargue
+        
+        // Obtener los datos que ha introducido el usuario.
+        const lat = parseFloat(document.getElementById('latitud').value);
+        const lon = parseFloat(document.getElementById('longitud').value);
+
+        // Definir rangos tope de Valencia.
+        const latValida = (lat >= 38.6300 && lat <= 40.2300);
+        const lonValida = (lon >= -1.5200 && lon <= -0.1400);
+
+        if (latValida && lonValida){
+            elementoResultado.textContent = "¡Estás en Valencia loki-loki! <3";
+        }else{
+            elementoResultado.textContent = "No estás en Valencia, lo siento por tí";
+        }
+    });
+
+</script>
+</body>
+</html>
