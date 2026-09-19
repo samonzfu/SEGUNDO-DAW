@@ -1,7 +1,3 @@
-VISTA - CONTROLADOR - MODELO
-
-CLIENTE - SERVIDOR - BD
-
 desactivar js en el navegador puede hacer que puedas leer el periodico sin pagar
 
 1 - forzar asiento aleatorio para que sea el que quieras
