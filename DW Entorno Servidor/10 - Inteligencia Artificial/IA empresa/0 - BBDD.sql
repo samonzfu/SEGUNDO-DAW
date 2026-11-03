@@ -1,10 +1,10 @@
--Empresa
+/*-Empresa
 
   -Usuarios (la empresa tiene usuarios)
 
     -Conversaciones (el usuario tiene conversaciones)
 
-      -Mensajes (las conversaciones tienen mensajes)
+      -Mensajes (las conversaciones tienen mensajes)*/
 
 CREATE DATABASE IF NOT EXISTS empresa_ia;
 USE empresa_ia;
@@ -41,3 +41,8 @@ CREATE TABLE `mensajes` (
     `id_conversacion` INT,
     FOREIGN KEY (`id_conversacion`) REFERENCES `conversaciones`(`id`)
 );
+
+-- Insertar primer usuario manual.
+
+INSERT INTO `usuarios` (`usuario`, `contrasena`, `nombre`, `apellidos`, `email`, `id_empresa`) 
+VALUES ('Sara', 'Sara123$', 'Sara', 'Monzó Fuentes', 'sara@ejemplo.com', NULL);

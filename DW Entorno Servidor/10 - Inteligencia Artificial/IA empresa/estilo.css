@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #3B0B2D;
+  background: #faf7f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background: #faf7f8;
+}
+
+nav {
+  flex: 0 0 250px;
+  padding: 32px 24px;
+  background: #3B0B2D;
+  color: #fff;
+}
+
+nav::before {
+  content: "MarIA";
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+nav::after {
+  content: "Asistente virtual";
+  display: block;
+  margin-top: 40px;
+  color: #E9C6D5;
+  font-size: 14px;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  padding: 28px clamp(20px, 5vw, 72px) 24px;
+}
+
+main section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 8px 4px 20px;
+}
+
+main section article {
+  width: fit-content;
+  max-width: min(78%, 680px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 12px rgb(59 11 45 / 7%);
+}
+
+main section .usuario {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: #AD557B;
+  color: #fff;
+}
+
+main section .ia {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: #E9C6D5;
+  color: #3B0B2D;
+}
+
+main input {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: 1px solid #e4d4dc;
+  border-radius: 16px;
+  outline: none;
+  background: #fff;
+  color: #3B0B2D;
+  font: inherit;
+  box-shadow: 0 5px 20px rgb(59 11 45 / 6%);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+main input::placeholder {
+  color: #927d88;
+}
+
+main input:focus {
+  border-color: #AD557B;
+  box-shadow: 0 0 0 3px rgb(173 85 123 / 15%);
+}
+
+@media (max-width: 640px) {
+  nav {
+    display: none;
+  }
+
+  main {
+    padding: 16px 14px;
+  }
+
+  main section article {
+    max-width: 88%;
+  }
+}
