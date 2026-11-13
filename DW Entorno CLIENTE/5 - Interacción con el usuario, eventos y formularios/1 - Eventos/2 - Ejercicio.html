@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+ CORREGIR
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Counter</title>
+</head>
+<body>
+  <button id="count">Count</button>
+  <button id="bonus">Bonus</button>
+  <button id="stop">Stop</button>
+  <p id="total">Total: 0</p>
+
+  <script>
+    const countButton = document.querySelector("#count");
+    const bonusButton = document.querySelector("#bonus");
+    const stopButton = document.querySelector("#stop");
+    const totalLabel = document.querySelector("#total");
+    let total = 0;
+
+    function addOne() {
+      total++;
+      totalLabel.textContent = `Total: ${total}`;
+    }
+
+    // TODO
+  </script>
+</body>
+</html>
