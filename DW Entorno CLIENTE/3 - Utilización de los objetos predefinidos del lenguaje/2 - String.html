@@ -1,0 +1,28 @@
+<script>
+    /*
+ * Cambia `fullName` para que cada palabra empiece por mayúscula y el resto vaya
+ * en minúscula:
+ *   1. Separa las palabras con `split(" ")`.
+ *   2. Recorre el array con un `for` y sustituye cada palabra por su versión
+ *      capitalizada. Usa `charAt`, `substring`, `toUpperCase` y `toLowerCase`.
+ *   3. Vuelve a unirlas con `join(" ")` y guarda el resultado en `fullName`.
+ *
+ * Salida esperada:
+ *   aNA maRÍA lóPEZ
+ *   Ana María López
+ */
+
+let fullName = "aNA maRÍA lóPEZ";
+fullName.toUpperCase();
+console.log(fullName);
+
+// TODO
+const palabras = fullName.split(" ");
+for (let i = 0; i < palabras.length; i++){
+    const palabra = palabras[i];
+    palabras[i] = palabra.charAt(0).toUpperCase() + palabra.substring(1).toLowerCase();
+}
+fullName = palabras.join(" ");
+
+console.log(fullName);
+</script>
