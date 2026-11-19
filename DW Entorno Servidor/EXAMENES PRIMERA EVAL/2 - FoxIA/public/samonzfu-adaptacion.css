@@ -1,0 +1,198 @@
+/* FoxIA — identidad corporativa #A03B60 · tema claro y oscuro · bordes redondeados.
+   El tema se cambia con la clase "dark" en <body> (ver comportamiento.js). */
+
+/* ================= Variables: tema claro (por defecto) ================= */
+body.samonzfu-ia{
+  color-scheme:light;font-family:Ubuntu,Inter,system-ui,sans-serif;
+  --bg:#f5ecf1;--panel:#ffffff;--panel2:#f3e6ed;--hover:#ecd8e2;
+  --text:#2e1424;--muted:#7d6071;--line:#e6d3dd;
+  --accent:#a03b60;--accent2:#c4668b;--link:#a03b60;--title:#3b102c;--input:#fbf5f8;
+  --side:#3b102c;--side-text:#f6e9f0;--side-muted:#c9a3b6;--side-accent:#e29ab8;
+  --side-hover:#ffffff14;--side-card:#ffffff12;--side-line:#ffffff22;
+  --head:#ffffff;--head-text:#3b102c;
+  --user-bg:linear-gradient(135deg,#a03b60,#c4668b);--user-avatar:#3b102c;
+  --ai-bg:#ffffff;--ai-line:#ead9e2;
+  --btn-bg:linear-gradient(135deg,#a03b60,#bc5580);--btn-shadow:0 6px 16px #a03b6046;
+  --code-bg:#2b0e21;--code-text:#f6e9f0;--inline-code-bg:#f6e3ec;--inline-code-text:#8a2f50;
+  --shadow-sm:0 2px 8px #3b102c14;--shadow-md:0 10px 30px #3b102c20;
+  --ring:0 0 0 4px #a03b6028;--err:#b3262e;
+  --auth-bg:linear-gradient(135deg,#3b102c,#a03b60 60%,#d98aa9);
+  --fox-ui:url("img/zorro.png");--fox-side:url("img/zorro-sobre-oscuro.png");--fox-avatar:url("img/zorro-avatar-claro.png");
+}
+/* ================= Variables: tema oscuro ================= */
+body.samonzfu-ia.dark{
+  color-scheme:dark;
+  --bg:#1a0c14;--panel:#27141f;--panel2:#1f0f19;--hover:#37202f;
+  --text:#f4e6ed;--muted:#bf9fb0;--line:#3d2333;
+  --accent:#a03b60;--accent2:#d98aa9;--link:#e29ab8;--title:#f8e9f0;--input:#1f0f19;
+  --side:#0f060b;--side-text:#f4e6ed;--side-muted:#a98598;
+  --side-hover:#ffffff10;--side-card:#ffffff0d;--side-line:#ffffff1c;
+  --head:#21101b;--head-text:#f8e9f0;
+  --user-avatar:#a03b60;
+  --ai-bg:#27141f;--ai-line:#3d2333;
+  --code-bg:#12070d;--inline-code-bg:#3a2030;--inline-code-text:#f2b5cc;
+  --shadow-sm:0 2px 8px #0006;--shadow-md:0 10px 30px #0008;
+  --ring:0 0 0 4px #e29ab838;--err:#ff8f9f;
+  --auth-bg:linear-gradient(135deg,#0f060b,#3b102c 55%,#a03b60);
+  --fox-ui:url("img/zorro-sobre-oscuro.png");--fox-avatar:url("img/zorro-avatar-oscuro.png");
+}
+
+body.samonzfu-ia{background:var(--bg);color:var(--text)}
+body.samonzfu-ia *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.app{display:flex;min-width:0;height:100dvh;background:var(--bg)}
+
+/* ================= Panel lateral: logo + conversaciones ================= */
+#entities-panel{
+  width:290px;flex:0 0 290px;display:flex;flex-direction:column;
+  background:var(--side);color:var(--side-text);border:0;padding:0;gap:0;z-index:3;
+}
+.panel-brand{display:flex;align-items:center;gap:12px;padding:22px 20px 20px}
+.brand-fox{width:46px;height:46px;flex:none;background:var(--fox-side) center/contain no-repeat}
+.panel-brand strong{flex:1;font-size:25px;font-weight:700;letter-spacing:-.5px;color:#fff}
+.panel-brand strong span{color:var(--side-accent)}
+#entities-panel .side-label{padding:6px 22px 10px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--side-muted)}
+.new-chat{
+  margin:0 16px 14px;padding:13px 16px;border:0;border-radius:14px;justify-content:center;
+  background:var(--btn-bg);color:#fff;font-weight:600;box-shadow:var(--btn-shadow);
+  transition:transform .15s,filter .15s;
+}
+.new-chat:hover{background:var(--btn-bg);color:#fff;filter:brightness(1.1);transform:translateY(-1px)}
+#entities-panel .conversation-list{flex:1;min-height:0;overflow:auto;padding:0 12px;gap:4px}
+.conversation{border-radius:12px;padding-right:4px;transition:background .15s}
+.conversation:hover{background:var(--side-hover)}
+.conversation-title{color:var(--side-text);font-size:13.5px;padding:12px}
+.conversation.active{background:var(--accent)}
+.conversation.active .conversation-title{color:#fff;font-weight:600}
+.delete-chat{color:var(--side-muted);border-radius:8px}
+.delete-chat:hover{color:#ffd0dc;background:#ffffff1a}
+.conversation.active .delete-chat{color:#fff}
+#entities-panel .side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;border-top:1px solid var(--side-line)}
+.side-action{background:var(--side-card);color:var(--side-text);border-radius:12px;padding:12px 14px;gap:10px;transition:background .15s}
+.side-action:hover{background:#ffffff1f;color:#fff}
+.profile{background:var(--side-card);border-radius:14px;padding:10px 12px;color:#fff}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--btn-bg);color:#fff}
+#entities-panel .icon-btn{color:var(--side-muted);border-radius:10px}
+#entities-panel .icon-btn:hover{background:#ffffff1c;color:#fff}
+
+/* ================= Zona principal ================= */
+#app main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+main>header{
+  height:72px;flex:none;padding:0 28px;background:var(--head);color:var(--head-text);
+  border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);position:relative;z-index:2;
+}
+.header-title strong{font-size:17px;color:var(--head-text)}
+.header-title small{color:var(--muted)}
+.status-dot{background:#3bd1a4}
+main>header .icon-btn{padding:0;color:var(--muted);background:transparent;border-radius:12px}
+main>header .icon-btn:hover{background:var(--panel2);color:var(--accent)}
+.scroll{background:var(--bg)}
+.welcome{color:var(--text)}
+.welcome-fox{width:120px;height:120px;margin:0 auto 18px;background:var(--fox-ui) center/contain no-repeat}
+.welcome h2{color:var(--title)}
+.welcome p{color:var(--muted)}
+.suggestions button{
+  background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.suggestions button:hover{background:var(--panel);border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.suggestions button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--link)}
+
+/* ================= Mensajes ================= */
+.messages{max-width:880px;gap:22px}
+.message{gap:12px;align-items:flex-start}
+.message.user{flex-direction:row-reverse}
+.message-avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.message.assistant .message-avatar{background:var(--fox-avatar) center/cover no-repeat;box-shadow:0 0 0 2px var(--ai-line)}
+.message.user .message-avatar{background:var(--user-avatar);color:#fff}
+.message-body{min-width:0}
+.message.assistant .message-body{flex:1;max-width:calc(100% - 50px)}
+.message.user .message-body{max-width:80%}
+.message-content{padding:0;font-size:15px;line-height:1.7;color:var(--text)}
+.message.user .message-content{
+  background:var(--user-bg);color:#fff;border:0;border-radius:20px 6px 20px 20px;
+  padding:12px 18px;box-shadow:0 6px 16px #a03b6040;white-space:pre-wrap;
+}
+.message.assistant .message-content{
+  background:var(--ai-bg);border:1px solid var(--ai-line);border-radius:6px 20px 20px 20px;
+  padding:16px 20px;box-shadow:var(--shadow-sm);white-space:normal;
+}
+.typing .message-content{animation:none}
+.message.assistant.typing .message-body{flex:0 1 auto}
+.dots{display:inline-flex;align-items:center;height:1.7em}
+.dots i{width:8px;height:8px;margin:0 3px;border-radius:50%;background:var(--accent);animation:bota 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bota{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+
+/* ---- Texto de la IA (Markdown) ---- */
+.md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+.md p{margin:.65em 0}
+.md h3,.md h4,.md h5,.md h6{margin:1.2em 0 .45em;line-height:1.3;font-weight:700;color:var(--title)}
+.md h3{font-size:1.25em;padding-bottom:.3em;border-bottom:2px solid var(--line)}
+.md h4{font-size:1.12em}.md h5,.md h6{font-size:1em}
+.md strong{font-weight:700;color:var(--title)}
+.md a{color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.md ul,.md ol{margin:.6em 0;padding-left:1.5em}
+.md li{margin:.3em 0}.md li::marker{color:var(--accent);font-weight:700}
+.md li>p{margin:.2em 0}
+.md blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:var(--panel2)}
+.md hr{height:2px;border:0;border-radius:2px;background:var(--line);margin:1.2em 0}
+.md code{font-family:"Fira Code",Consolas,Menlo,monospace;font-size:.9em}
+.md :not(pre)>code{padding:.15em .45em;border-radius:6px;background:var(--inline-code-bg);color:var(--inline-code-text)}
+.code-block{margin:.9em 0;border-radius:14px;overflow:hidden;background:var(--code-bg);border:1px solid #ffffff14}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;background:#ffffff10;color:#cfa9bb;font-size:12px;letter-spacing:.04em;text-transform:lowercase}
+.code-block pre{margin:0;padding:14px 16px;overflow:auto}
+.code-block code{display:block;padding:0;background:none;color:var(--code-text);font-size:13.5px;line-height:1.6;white-space:pre}
+.copy-btn{border:0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;background:#ffffff1a;color:#f6e9f0;transition:background .15s}
+.copy-btn:hover{background:#ffffff33}
+.table-wrap{margin:.9em 0;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.md table{width:100%;border-collapse:collapse;font-size:.93em}
+.md th{background:var(--panel2);color:var(--title);text-align:left;font-weight:700}
+.md th,.md td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.md tr:last-child td{border-bottom:0}
+.md table{background:transparent}
+.md table,.md tr,.md td,.md th{color:var(--text)}
+.md tr,.md td{background:transparent}
+.md th{background:var(--panel2);color:var(--title)}
+.md tbody tr:nth-child(even) td{background:var(--panel2)}
+.msg-actions{display:flex;gap:6px;margin:6px 0 0 4px;opacity:0;transition:opacity .15s}
+.message:hover .msg-actions,.msg-actions:focus-within{opacity:1}
+.msg-actions .copy-btn{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.msg-actions .copy-btn:hover{background:var(--panel);color:var(--accent);border-color:var(--accent)}
+@media(hover:none){.msg-actions{opacity:1}}
+
+/* ================= Escritura ================= */
+.composer-wrap{padding:6px 24px 16px;background:var(--bg)}
+.composer{max-width:880px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 16px 10px;box-shadow:var(--shadow-md)}
+.composer:focus-within{border-color:var(--accent);box-shadow:var(--shadow-md),var(--ring)}
+textarea{color:var(--text)}
+textarea::placeholder{color:var(--muted)}
+.composer-footer span,.disclaimer{color:var(--muted)}
+.composer-footer button{width:42px;height:42px;border-radius:50%;background:var(--btn-bg);color:#fff;box-shadow:var(--btn-shadow)}
+
+/* ================= Acceso / registro ================= */
+.auth{background:var(--auth-bg)}
+.auth-card{width:min(100%,440px);padding:40px;background:var(--panel);border:1px solid var(--ai-line);border-radius:28px;box-shadow:0 30px 80px #0000004d}
+.auth-fox{width:104px;height:104px;margin:0 auto 4px;background:var(--fox-ui) center/contain no-repeat}
+.auth-card h1{margin:8px 0 4px;font-size:34px;letter-spacing:-1px;text-align:center;color:var(--title)}
+.auth-card h1 span{color:var(--link)}
+.auth-card>p{color:var(--muted)}
+.tabs{background:var(--panel2);border-radius:14px;padding:5px}
+.tabs button{border-radius:10px;color:var(--muted)}
+.tabs button.selected{background:var(--btn-bg);color:#fff;box-shadow:var(--btn-shadow)}
+.auth-card label{color:var(--text)}
+.auth-card input{background:var(--input);border:1px solid var(--line);border-radius:12px;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.auth-card input:focus{border-color:var(--accent);box-shadow:var(--ring)}
+.primary{background:var(--btn-bg);color:#fff;border-radius:14px;box-shadow:var(--btn-shadow)}
+.error{color:var(--err)}
+
+/* ================= Móvil: el panel es un cajón lateral ================= */
+@media(max-width:760px){
+  #entities-panel{position:fixed;top:0;bottom:0;left:0;z-index:30;width:min(310px,86vw);flex-basis:auto;transform:translateX(-105%);transition:transform .2s}
+  #entities-panel.open{transform:none}
+  main>header{height:66px;padding:0 14px}
+  .messages{padding:22px 14px 40px}
+  .message.user .message-body{max-width:88%}
+  .message.assistant .message-body{max-width:calc(100% - 48px)}
+  .message.assistant .message-content{padding:14px 16px}
+  .auth-card{padding:30px 24px}
+}

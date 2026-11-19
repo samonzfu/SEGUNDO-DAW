@@ -1,0 +1,59 @@
+
+/* samonzfu | refinamiento visual v10
+   Capa exclusivamente visual: no altera eventos, nombres, formularios ni datos. */
+:root {
+  --chaflan:12px;
+  --ju-borde:#d8a6b7;
+  --ju-tinta:#4e1d2d;
+  --ju-papel:#fdf8fa;
+  --ju-foco:#ffcf64;
+}
+.samonzfu-iu { color:var(--ju-tinta); }
+.samonzfu-iu > header {
+  min-height:50px; height:auto; padding:8px 14px;
+  background:linear-gradient(90deg,var(--color0),var(--color));
+  border-bottom:2px solid #c45e80;
+  gap:14px;
+}
+.samonzfu-iu .corporativo { min-width:180px; text-decoration:none; color:white; }
+.samonzfu-iu .corporativo h1 { font-size:19px; letter-spacing:.1px; }
+.samonzfu-iu main { min-width:0; }
+.samonzfu-iu main > nav {
+  background:linear-gradient(180deg,var(--color),var(--color0));
+  border-right:1px solid #ffffff30;
+}
+.samonzfu-iu main > section {
+  background:var(--color2);
+  border-right:1px solid #ffffff55;
+}
+.samonzfu-iu .contenido-columna a,
+.samonzfu-iu .contenido-columna article,
+.samonzfu-iu .ju-integrated-menu a {
+  clip-path:polygon(0 0,calc(100% - var(--chaflan)) 0,100% var(--chaflan),100% 100%,0 100%);
+  border-radius:0;
+  min-height:40px;
+  transition:background-color .15s,filter .15s,transform .15s;
+}
+.samonzfu-iu .contenido-columna a:hover,
+.samonzfu-iu .contenido-columna article:hover,
+.samonzfu-iu .ju-integrated-menu a:hover { filter:brightness(1.09); }
+.samonzfu-iu .contenido-columna .activo { transform:none; filter:brightness(1.08); box-shadow:inset 4px 0 #fff; }
+.samonzfu-iu .ficha { border-radius:0; clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%); }
+.samonzfu-iu .escenario { min-width:0; }
+.samonzfu-iu button:not(.samonzfu-switch):not(.samonzfu-radio),
+.samonzfu-iu input[type=button],.samonzfu-iu input[type=submit] {
+  border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
+}
+.samonzfu-iu input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.samonzfu-iu select,.samonzfu-iu textarea { border-radius:0; }
+.samonzfu-iu :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid var(--ju-foco)!important; outline-offset:2px;
+}
+.samonzfu-iu .minimizar { width:auto; min-width:34px; }
+.samonzfu-iu .escenario :is(table,th,td) { border-radius:0; }
+@media(max-width:850px){
+ .samonzfu-iu .corporativo h1 { font-size:15px; }
+ .samonzfu-iu > header { gap:7px; }
+ .samonzfu-iu header input { min-width:100px; }
+}
