@@ -1,8 +1,0 @@
-instalar ollama:
-irm https://ollama.com/install.ps1 | iex
-
-instalar modelos ollama:
-ollama pull **** (en este caso granite4.1:3b)
-
-ver la version de ollama instalada:
-ollama --version
