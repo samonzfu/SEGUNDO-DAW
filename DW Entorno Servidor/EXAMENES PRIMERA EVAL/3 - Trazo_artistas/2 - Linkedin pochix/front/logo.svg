@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Trazo">
+  <rect width="64" height="64" rx="14" fill="#A03B60"/>
+  <g stroke="#fff" stroke-linecap="round" fill="none">
+    <path d="M14 38 C 18 16, 38 12, 50 24" stroke-width="7"/>
+    <path d="M16 50 C 28 44, 38 46, 48 40" stroke-width="3.2" opacity=".9"/>
+  </g>
+  <circle cx="49" cy="49" r="4.5" fill="#fff"/>
+</svg>

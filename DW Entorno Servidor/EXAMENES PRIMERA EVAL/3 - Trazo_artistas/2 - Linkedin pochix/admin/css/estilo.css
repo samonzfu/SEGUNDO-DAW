@@ -1,4 +1,4 @@
-/* Estilo corporativo samonzfu · color principal #A03B60 */
+/* Estilo Trazo | artistas · color principal #A03B60 */
 *{box-sizing:border-box} :root{--wp:#2E1822;--wp2:#3D2230;--azul:#A03B60;--borde:#E0CDD4;--fondo:#F8F3F5;--rojo:#b32d2e;--colorcorporativo:#A03B60}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:#2E1822;font-size:14px}
 a{color:var(--azul);text-decoration:none} a:hover{text-decoration:underline}
