@@ -1,0 +1,22 @@
+/* PawCare design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --pc-primary: #4DB6AC;
+  --pc-primary-hover: #399F96;
+  --pc-mint: #B7E4DC;
+  --pc-purple: #A78BFA;
+  --pc-cream: #F8FAFC;
+  --pc-dark: #2D3748;
+  --pc-gray: #E2E8F0;
+  --pc-white: #FFFFFF;
+  --pc-font: 'Poppins', sans-serif;
+  --pc-radius-sm: 10px;
+  --pc-radius-md: 16px;
+  --pc-radius-lg: 24px;
+}
+
+html, body { font-family: var(--pc-font); color: var(--pc-dark); background: var(--pc-cream); }
+button, input, select, textarea { font: inherit; }
+.button-primary { background: var(--pc-primary); color: var(--pc-white); border: 0; border-radius: var(--pc-radius-md); }
+.card { background: var(--pc-white); border: 1px solid var(--pc-gray); border-radius: var(--pc-radius-lg); }

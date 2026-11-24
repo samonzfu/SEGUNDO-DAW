@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 180" role="img" aria-label="PawCare">
+<g transform="translate(10 10) scale(1.05)">
+<g fill="#4DB6AC">
+  <ellipse cx="45" cy="29" rx="10" ry="14"/>
+  <ellipse cx="76" cy="20" rx="10" ry="14"/>
+  <ellipse cx="108" cy="20" rx="10" ry="14"/>
+  <ellipse cx="139" cy="29" rx="10" ry="14"/>
+  <path d="M92 58 C79 40 54 45 45 64 C34 88 54 113 92 135 C130 113 150 88 139 64 C130 45 105 40 92 58Z"/>
+  <path d="M92 111 C75 100 63 89 63 77 C63 66 77 61 86 70 L92 77 L98 70 C107 61 121 66 121 77 C121 89 109 100 92 111Z" fill="#F8FAFC"/>
+</g>
+</g>
+<text x="205" y="112" font-family="Poppins, Arial, sans-serif" font-size="76" font-weight="700" fill="#2D3748">Paw<tspan fill="#4DB6AC">Care</tspan></text>
+</svg>
