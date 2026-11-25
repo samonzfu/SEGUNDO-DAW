@@ -19,7 +19,7 @@ $destino = url_tabla($tabla, $editando ? ['accion' => 'editar', 'id' => $_GET['i
     $req = (int)$c['notnull'] === 1 && $c['dflt_value'] === null && $info['tipo'] !== 'password' || ($info['tipo'] === 'password' && !$editando);
     if ($n === $pk) { if ($editando) echo '<div class="campo"><label>ID</label><input type="text" value="' . h($v) . '" readonly></div>'; continue; }
     $e = $errores[$n] ?? null; $a = ' id="f_' . h($n) . '" name="' . h($n) . '"' . ($req ? ' required' : '') . ($e ? ' aria-invalid="true"' : '');
-    echo '<div class="campo' . ($e ? ' con-error' : '') . '"><label for="f_' . h($n) . '">' . h(etiqueta($n)) . ($req ? ' <span class="req" aria-hidden="true">*</span>' : '') . '</label>';
+    echo '<div class="campo' . ($e ? ' con-error' : '') . ($info['tipo'] === 'textarea' ? ' campo-ancho' : '') . '"><label for="f_' . h($n) . '">' . h(etiqueta($n)) . ($req ? ' <span class="req" aria-hidden="true">*</span>' : '') . '</label>';
     switch ($info['tipo']) {
         case 'select':
             echo '<select' . $a . '><option value="">— Selecciona —</option>';

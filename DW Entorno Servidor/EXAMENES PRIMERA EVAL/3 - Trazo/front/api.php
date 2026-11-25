@@ -5,7 +5,7 @@ function responder($datos, $codigo=200){http_response_code($codigo);echo json_en
 try {
 $db=new PDO('sqlite:'.__DIR__.'/../red.db');$db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);$db->exec('PRAGMA foreign_keys=ON');
 $accion=$_GET['accion']??'publicaciones';$id=(int)($_SESSION['usuario_id']??0);
-$entrada=json_decode(file_get_contents('php://input'),true)??[];
+$entrada=json_decode(file_get_contents('php://input'),true)??[];if($_POST)$entrada=$_POST;
 if($accion==='registro'){
  if($_SERVER['REQUEST_METHOD']!=='POST') responder(['error'=>'Método no permitido'],405);
  $nombre=trim((string)($entrada['nombre']??''));$apellidos=trim((string)($entrada['apellidos']??''));
@@ -35,7 +35,7 @@ if($accion==='publicaciones' || $accion==='comentarios'){
  if($accion==='publicaciones'){
   $offset=max(0,(int)($_GET['offset']??0));$limite=min(50,max(1,(int)($_GET['limite']??10)));
   $filtro=$id ? '(p.id_persona=:id OR EXISTS(SELECT 1 FROM conexiones c WHERE (c.id_persona_origen=:id AND c.id_persona_destino=p.id_persona) OR (c.id_persona_destino=:id AND c.id_persona_origen=p.id_persona)))' : 'u.perfil_publico=1';
-  $s=$db->prepare('SELECT p.id,p.id_persona,p.fecha,p.contenidos,u.nombre,u.apellidos,(SELECT COUNT(*) FROM comentarios c WHERE c.id_post=p.id) AS num_comentarios,(SELECT COUNT(*) FROM reacciones r WHERE r.id_post=p.id AND r.tipo=\'me_gusta\') AS num_me_gusta,EXISTS(SELECT 1 FROM reacciones r WHERE r.id_post=p.id AND r.id_persona=:yo AND r.tipo=\'me_gusta\') AS me_gusta_yo FROM publicaciones p JOIN personas u ON u.id=p.id_persona WHERE '.$filtro.' ORDER BY p.fecha DESC,p.id DESC LIMIT :limite OFFSET :offset');
+  $s=$db->prepare('SELECT p.id,p.id_persona,p.fecha,p.contenidos,p.medio,u.nombre,u.apellidos,(SELECT COUNT(*) FROM comentarios c WHERE c.id_post=p.id) AS num_comentarios,(SELECT COUNT(*) FROM reacciones r WHERE r.id_post=p.id AND r.tipo=\'me_gusta\') AS num_me_gusta,EXISTS(SELECT 1 FROM reacciones r WHERE r.id_post=p.id AND r.id_persona=:yo AND r.tipo=\'me_gusta\') AS me_gusta_yo FROM publicaciones p JOIN personas u ON u.id=p.id_persona WHERE '.$filtro.' ORDER BY p.fecha DESC,p.id DESC LIMIT :limite OFFSET :offset');
   if($id)$s->bindValue(':id',$id,PDO::PARAM_INT);
   $s->bindValue(':yo',$id,PDO::PARAM_INT);$s->bindValue(':limite',$limite,PDO::PARAM_INT);$s->bindValue(':offset',$offset,PDO::PARAM_INT);$s->execute();responder($s->fetchAll(PDO::FETCH_ASSOC));
  }
@@ -68,11 +68,26 @@ if($accion==='comentarios'){
 }
 if($accion==='publicar'){
  if($_SERVER['REQUEST_METHOD']!=='POST') responder(['error'=>'Método no permitido'],405);
+ if(!$_POST&&!$_FILES&&(int)($_SERVER['CONTENT_LENGTH']??0)>0) responder(['error'=>'El archivo supera el tamaño máximo permitido por el servidor'],413);
  $disciplinas=['Pintura','Ilustración','Fotografía','Escultura','Música','Danza','Teatro','Cine y audiovisual','Literatura','Diseño gráfico','Arte digital','Cerámica','Otra'];
  $texto=trim((string)($entrada['contenido']??''));$disciplina=trim((string)($entrada['disciplina']??''));
- if($texto===''||mb_strlen($texto)>3000)responder(['error'=>'Publicación vacía o demasiado larga (máximo 3000 caracteres)'],400);
+ $archivo=$_FILES['medio']??null;$hayArchivo=$archivo&&$archivo['error']!==UPLOAD_ERR_NO_FILE;
+ if(mb_strlen($texto)>3000)responder(['error'=>'Publicación demasiado larga (máximo 3000 caracteres)'],400);
+ if($texto===''&&!$hayArchivo)responder(['error'=>'Escribe algo o adjunta una foto o un vídeo'],400);
  if($disciplina!==''&&!in_array($disciplina,$disciplinas,true))responder(['error'=>'Disciplina no válida'],400);
- $s=$db->prepare('INSERT INTO publicaciones(id_persona,contenidos) VALUES(?,?)');$s->execute([$id,($disciplina!==''?'['.$disciplina.'] ':'').$texto]);responder(['ok'=>true],201);
+ $medio=null;
+ if($hayArchivo){
+  if($archivo['error']!==UPLOAD_ERR_OK)responder(['error'=>in_array($archivo['error'],[UPLOAD_ERR_INI_SIZE,UPLOAD_ERR_FORM_SIZE],true)?'El archivo supera el tamaño máximo permitido':'No se pudo subir el archivo'],400);
+  $tipos=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp','image/gif'=>'gif','video/mp4'=>'mp4','video/x-m4v'=>'mp4','video/webm'=>'webm'];
+  $mime=(new finfo(FILEINFO_MIME_TYPE))->file($archivo['tmp_name']);
+  if(!isset($tipos[$mime]))responder(['error'=>'Formato no admitido (JPG, PNG, WebP, GIF, MP4 o WebM)'],415);
+  $maximo=(str_starts_with($mime,'video/')?50:10)*1048576;
+  if($archivo['size']>$maximo)responder(['error'=>'El archivo supera el máximo permitido (imágenes 10 MB, vídeos 50 MB)'],413);
+  $carpeta=__DIR__.'/uploads';if(!is_dir($carpeta))mkdir($carpeta,0755,true);
+  $medio=bin2hex(random_bytes(16)).'.'.$tipos[$mime];
+  if(!move_uploaded_file($archivo['tmp_name'],$carpeta.'/'.$medio))responder(['error'=>'No se pudo guardar el archivo'],500);
+ }
+ $s=$db->prepare('INSERT INTO publicaciones(id_persona,contenidos,medio) VALUES(?,?,?)');$s->execute([$id,($disciplina!==''?'['.$disciplina.'] ':'').$texto,$medio]);responder(['ok'=>true],201);
 }
 if($accion==='megusta'){
  if($_SERVER['REQUEST_METHOD']!=='POST') responder(['error'=>'Método no permitido'],405);

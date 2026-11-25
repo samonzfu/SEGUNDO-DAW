@@ -10,7 +10,7 @@ titulo_pagina('Calendario de citas', ucfirst($nm[(int)$ini->format('n')]) . ' ' 
 $por = [];
 foreach (consulta('SELECT c.*, m.nombre AS mascota FROM citas c JOIN mascotas m ON m.id=c.mascota_id WHERE strftime("%Y-%m",c.fecha)=:m ORDER BY c.hora', ['m' => $mes]) as $c) $por[$c['fecha']][] = $c;
 ?>
-<div class="leyenda-estados"><span class="insignia info">pendiente / confirmada</span><span class="insignia ok">completada</span><span class="insignia aviso">cancelada</span></div>
+<div class="leyenda-estados" aria-label="Leyenda de estados"><span class="insignia info">Pendiente</span><span class="insignia conf">Confirmada</span><span class="insignia ok">Completada</span><span class="insignia aviso">Cancelada</span></div>
 <div class="calendario" role="grid" aria-label="Calendario de <?= h($nm[(int)$ini->format('n')]) ?>">
 <?php foreach (['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'] as $d) echo '<div class="cal-cab" role="columnheader">' . $d . '</div>';
 for ($i = 0; $i < $off; $i++) echo '<div class="dia dia-vacio"></div>';

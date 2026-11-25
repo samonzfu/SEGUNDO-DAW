@@ -107,7 +107,7 @@ function celda(string $t, string $c, $v, array $fks): string {
     return h($v);
 }
 function insignia_clase(string $e): string {
-    return ['completada' => 'ok', 'pagada' => 'ok', 'confirmada' => 'info', 'pendiente' => 'info', 'cancelada' => 'aviso', 'anulada' => 'aviso'][$e] ?? 'info';
+    return ['completada' => 'ok', 'pagada' => 'ok', 'confirmada' => 'conf', 'pendiente' => 'info', 'cancelada' => 'aviso', 'anulada' => 'aviso'][$e] ?? 'info';
 }
 function fecha_es(string $f): string { $d = DateTime::createFromFormat('Y-m-d', substr($f, 0, 10)); return $d ? $d->format('d/m/Y') . (strlen($f) > 10 ? substr($f, 10) : '') : $f; }
 function edad_texto(?string $nac): string {
