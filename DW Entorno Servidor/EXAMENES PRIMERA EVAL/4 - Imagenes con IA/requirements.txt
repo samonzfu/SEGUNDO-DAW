@@ -1,7 +1,0 @@
-flask
-torch
-torchvision
-diffusers
-transformers
-accelerate
-safetensors

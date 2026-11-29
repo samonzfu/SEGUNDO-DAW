@@ -1,0 +1,43 @@
+FoxIA - chat con IA local (Ollama)
+==================================
+
+REQUISITOS
+- PHP 8.1 o superior con las extensiones pdo_sqlite y curl (XAMPP ya las trae).
+- Ollama instalado y abierto, con al menos un modelo descargado (ollama pull granite4.1:8b).
+
+PONERLO EN MARCHA
+- Con PHP:   desde esta carpeta ->  php -S localhost:8000 -t public
+             y abre http://localhost:8000
+- Con XAMPP: copia la carpeta "foxia-chat" a htdocs y abre
+             http://localhost/foxia-chat/public/
+
+Primer uso: pulsa "Crear cuenta". La base de datos (data/foxia.db) se crea sola.
+
+MODELOS
+- El botón de arriba a la derecha lista los modelos que tienes en Ollama
+  (los mismos que "ollama list") y te deja elegir uno. Se recuerda la elección.
+- Para añadir más: ollama pull nombre-del-modelo, y pulsa "Actualizar" en el menú.
+
+SI ALGO FALLA
+FoxIA muestra el motivo en el propio chat (Ollama apagado, modelo no descargado,
+sin memoria, tiempo agotado...) con un botón "Reintentar" y "Detalles técnicos".
+Si el problema es de PHP, mira su registro de errores (XAMPP: apache/logs/error.log).
+
+SI NO VES LOS CAMBIOS
+- Junto al nombre FoxIA (arriba a la izquierda) debe aparecer "v1.1". Si no sale, estás viendo una copia antigua.
+- Abre la carpeta nueva (foxia-chat/public), no la anterior (samonzfu-ia-scarletred).
+- Si copiaste archivos encima de una carpeta vieja, borra la vieja y descomprime el zip entero.
+- Recarga sin caché: Ctrl+F5 (en Mac, Cmd+Shift+R).
+
+AJUSTES  (primeras líneas de public/servidor.php)
+- OLLAMA_URL      dónde escucha Ollama (por defecto http://127.0.0.1:11434)
+- MODELO_DEFECTO  modelo que se usa si no eliges otro
+- OLLAMA_TIMEOUT  segundos máximos esperando una respuesta (por defecto 600)
+
+ARCHIVOS
+public/index.html      pantalla del chat
+public/app.js          lógica del navegador
+public/foxia.css       estilos (tema claro y oscuro)
+public/servidor.php    API: usuarios, conversaciones y conexión con Ollama
+public/img/            logos del zorro
+data/                  base de datos SQLite (se crea sola; protegida con .htaccess)
