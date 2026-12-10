@@ -1,0 +1,234 @@
+
+/* COLORES GENERALES */
+
+body {
+    margin: 0;
+    background-color: #FFF9F2;
+    color: #57434A;
+    font-family: Arial, sans-serif;
+}
+
+
+/* CABECERA */
+
+header {
+    background-color: #F8DDE5;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Título */
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* MENÚ */
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #57434A;
+    font-weight: bold;
+}
+
+/* Carrito de la cabecera */
+
+.enlace-carrito {
+    text-decoration: none;
+    color: #57434A;
+    background-color: #FFF0B8;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    margin-bottom: 60px;
+}
+
+section h2 {
+    margin-bottom: 25px;
+}
+
+
+/* CATÁLOGO DE PRODUCTOS */
+
+#catalogo-bolleria,
+#catalogo-tartas {
+    display: grid;
+
+    /* Crea columnas automáticamente */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+}
+
+
+/* TARJETAS DE PRODUCTOS */
+
+.producto-card {
+    background-color: #F8DDE5;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* Imagen del producto */
+
+.producto-imagen {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Nombre */
+
+.producto-card h3 {
+    margin-bottom: 10px;
+}
+
+/* Precio */
+
+.producto-precio {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* BOTÓN AÑADIR AL CARRITO */
+
+.btn-anadir {
+    background-color: #DCEAF8;
+    color: #57434A;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-anadir:hover {
+    background-color: #FFF0B8;
+}
+
+
+/* CARRITO */
+
+#carrito {
+    background-color: #DCEAF8;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+#productos-carrito {
+    margin-bottom: 20px;
+}
+
+#total {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* FORMULARIO DE COMPRA */
+
+#checkout {
+    background-color: #E5F0DF;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+#formulario-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* BOTONES GENERALES */
+
+button {
+    cursor: pointer;
+}
+
+
+/* DISEÑO PARA MÓVILES */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    #catalogo-pasteles,
+    #catalogo-tartas {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* PRODUCTOS DEL CARRITO */
+
+.producto-carrito {
+    background-color: #FFF9F2;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+.producto-carrito h3 {
+    margin-top: 0;
+}
+
+/* BOTONES DEL CARRITO */
+
+.producto-carrito button {
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    margin-right: 5px;
+    color: #57434A;
+    background-color: #F8DDE5;
+}
+
+.producto-carrito button:hover {
+    background-color: #FFF0B8;
+}

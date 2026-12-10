@@ -1,14 +1,99 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PastelerIA</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/productos.js" defer></script>
+    <script src="js/carrito.js" defer></script>
 </head>
+
 <body>
-    <h1>Pastelería online</h1>
+
+    <!-- CABECERA -->
+    <header>
+    <h1>PastelerIA</h1>
+
     <nav>
-        
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#bolleria">Bollería</a></li>
+            <li><a href="#tartas">Tartas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
     </nav>
+
+    <a href="#carrito" class="enlace-carrito">
+        Carrito (<span id="cantidad-carrito">0</span>)
+    </a>
+    </header>
+
+    <!-- INICIO -->
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenidos a PastelerIA</h2>
+            <p>Descubre nuestros deliciosos productos artesanales.</p>
+        </section>
+
+        
+        <!-- CATÁLOGO: BOLLERÍA -->
+        <section id="bolleria">
+            <h2>Nuestra bollería</h2>
+
+            <div id="catalogo-bolleria">
+                <!-- Los productos aparecerán aquí con JavaScript -->
+            </div>
+        </section>
+
+
+        <!-- CATÁLOGO: TARTAS -->
+        <section id="tartas">
+            <h2>Nuestras tartas</h2>
+
+            <div id="catalogo-tartas">
+                <!-- Los productos aparecerán aquí con JavaScript -->
+            </div>
+        </section>
+
+
+        <!-- CARRITO -->
+        <section id="carrito">
+            <h2>Mi carrito</h2>
+
+            <div id="productos-carrito">
+                <!-- Aquí aparecerán los productos seleccionados -->
+            </div>
+
+            <p>Total: <span id="total">0.00 €</span></p>
+        </section>
+
+        <!-- CHECKOUT -->
+        <section id="checkout">
+            <h2>Finalizar compra</h2>
+
+            <p>Introduce tus datos para completar el pedido.</p>
+
+            <form id="formulario-compra">
+
+                <!-- Aquí añadiremos los campos de envío y pago -->
+
+                <button type="submit">Realizar pedido</button>
+
+            </form>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+
+            <p>Aquí aparecerá la información de contacto.</p>
+        </section>
+
+    </main>
+
 </body>
 </html>
