@@ -105,6 +105,8 @@ function mostrarCarrito() {
 
     // Actualizamos la cantidad de productos de la cabecera
     actualizarCantidadCarrito();
+    // Actualizamos el resumen del checkout
+    actualizarResumenPedido();
 }
 
 
@@ -179,3 +181,58 @@ function actualizarCantidadCarrito() {
 // MOSTRAR EL CARRITO AL CARGAR LA PÁGINA
 
 mostrarCarrito();
+
+
+// FUNCIÓN PARA MOSTRAR EL RESUMEN DEL PEDIDO
+
+function actualizarResumenPedido() {
+
+    // Buscamos los contenedores
+    let detalle = document.querySelector("#detalle-pedido");
+    let totalPedido = document.querySelector("#total-pedido");
+
+    // Limpiamos el resumen anterior
+    detalle.innerHTML = "";
+
+    // Si el carrito está vacío
+    if (carrito.length === 0) {
+
+        detalle.innerHTML = "<p>No hay productos en tu pedido.</p>";
+
+    } else {
+
+        // Recorremos los productos del carrito
+        for (let i = 0; i < carrito.length; i++) {
+
+            let producto = carrito[i];
+
+            // Calculamos el subtotal
+            let subtotal = producto.precio * producto.cantidad;
+
+            // Creamos un párrafo
+            let elemento = document.createElement("p");
+
+            elemento.textContent =
+                producto.nombre + " x " +
+                producto.cantidad + " = " +
+                subtotal.toFixed(2) + " €";
+
+            // Añadimos el producto al resumen
+            detalle.appendChild(elemento);
+
+        }
+
+    }
+
+    // Mostramos el total de la compra
+    let total = 0;
+
+    for (let i = 0; i < carrito.length; i++) {
+
+        total += carrito[i].precio * carrito[i].cantidad;
+
+    }
+
+    totalPedido.textContent = total.toFixed(2) + " €";
+
+}

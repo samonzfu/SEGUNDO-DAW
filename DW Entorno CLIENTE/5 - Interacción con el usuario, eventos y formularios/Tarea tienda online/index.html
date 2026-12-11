@@ -73,18 +73,88 @@
 
         <!-- CHECKOUT -->
         <section id="checkout">
+
             <h2>Finalizar compra</h2>
 
             <p>Introduce tus datos para completar el pedido.</p>
 
+            <!-- RESUMEN DEL PEDIDO -->
+            <div id="resumen-pedido">
+
+                <h3>Resumen de tu pedido</h3>
+
+                <div id="detalle-pedido">
+                    <!-- Los productos aparecerán aquí -->
+                </div>
+
+                <p>
+                    Total:
+                    <strong id="total-pedido">0.00 €</strong>
+                </p>
+
+            </div>
+
+
+            <!-- FORMULARIO DE COMPRA -->
             <form id="formulario-compra">
 
-                <!-- Aquí añadiremos los campos de envío y pago -->
+                <!-- DATOS PERSONALES Y ENVÍO -->
+                <fieldset>
 
-                <button type="submit">Realizar pedido</button>
+                    <legend>Datos personales y envío</legend>
+
+                    <label for="nombre">Nombre y apellidos:</label>
+                    <input type="text" id="nombre" name="nombre"
+                        placeholder="Ej. Sara García">
+
+                    <label for="dni">DNI / NIE:</label>
+                    <input type="text" id="dni" name="dni"
+                        placeholder="Ej. 12345678Z">
+
+                    <label for="direccion">Dirección:</label>
+                    <input type="text" id="direccion" name="direccion"
+                        placeholder="Ej. Calle Mayor, 10">
+
+                    <label for="codigo-postal">Código postal:</label>
+                    <input type="text" id="codigo-postal" name="codigo-postal"
+                        placeholder="Ej. 46001">
+
+                    <label for="telefono">Teléfono móvil:</label>
+                    <input type="tel" id="telefono" name="telefono"
+                        placeholder="Ej. 600123456">
+
+                </fieldset>
+
+
+                <!-- DATOS DE PAGO -->
+                <fieldset>
+
+                    <legend>Datos de pago</legend>
+
+                    <label for="tarjeta">Número de tarjeta:</label>
+                    <input type="text" id="tarjeta" name="tarjeta"
+                        placeholder="1234 5678 9012 3456">
+
+                    <label for="caducidad">Fecha de caducidad:</label>
+                    <input type="text" id="caducidad" name="caducidad"
+                        placeholder="MM/AA">
+
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" name="cvv"
+                        placeholder="123">
+
+                </fieldset>
+
+
+                <!-- BOTÓN DE COMPRA -->
+                <button type="submit" class="btn-anadir">
+                    Realizar pedido
+                </button>
 
             </form>
+
         </section>
+
 
         <!-- CONTACTO -->
         <section id="contacto">

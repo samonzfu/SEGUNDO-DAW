@@ -232,3 +232,63 @@ button {
 .producto-carrito button:hover {
     background-color: #FFF0B8;
 }
+
+
+/* FORMULARIO DE CHECKOUT */
+
+#formulario-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* GRUPOS DE CAMPOS */
+
+#formulario-compra fieldset {
+    border: 1px solid #E8C9D2;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* TÍTULOS DE LOS GRUPOS */
+
+#formulario-compra legend {
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+/* ETIQUETAS */
+
+#formulario-compra label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* CAMPOS DE TEXTO */
+
+#formulario-compra input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #E8C9D2;
+    border-radius: 8px;
+    background-color: #FFF9F2;
+    color: #57434A;
+}
+
+/* RESUMEN DEL PEDIDO */
+
+#resumen-pedido {
+    background-color: #FFF0B8;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+/* BOTÓN DE COMPRA */
+
+#formulario-compra button {
+    align-self: flex-start;
+    background-color: #F8DDE5;
+}
