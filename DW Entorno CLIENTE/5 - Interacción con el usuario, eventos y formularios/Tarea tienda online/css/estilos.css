@@ -292,3 +292,36 @@ button {
     align-self: flex-start;
     background-color: #F8DDE5;
 }
+
+/* MENSAJES DE ERROR */
+
+#formulario-compra small {
+    display: block;
+    color: #C0394B;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* PANTALLA DE COMPRA COMPLETADA */
+
+#compra-completada {
+    background-color: #E5F0DF;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+#compra-completada h2 {
+    color: #426B45;
+}
+
+#compra-completada strong {
+    font-weight: bold;
+}
+
+#resumen-compra-final {
+    background-color: #FFF9F2;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}

@@ -30,7 +30,104 @@ Carrito: Añadir productos, modificar cantidades (sumar/restar o cambiar número
 
 Checkout: Formulario con datos de envío y datos de pago (simulado, mostrando un resumen/confirmación al completar).
 
-Por ahora, dame solo la planificación por pasos para construir esta tienda online.
 
+2 - Como he ido haciendo paso a paso con ayuda de la IA la app:
 
-2 - 
+1. Fase 1. Crear la estructura HTML
+   - Crear el documento HTML.
+   - Añadir cabecera con nombre y menú.
+   - Crear una sección principal de bienvenida.
+   - Preparar la sección del catálogo.
+   - Crear el espacio donde aparecerá el carrito.
+   - Preparar el apartado de compra.
+   Conceptos: HTML semántico y estructura DOM
+
+2. Fase 2. Diseñar la tienda con CSS
+   - Definir una paleta de colores.
+   - Diseñar la cabecera y el menú.
+   - Crear tarjetas para los productos.
+   - Diseñar los botones.
+   - Organizar el carrito.
+   - Adaptar la tienda a móviles y ordenadores.
+   Conceptos: CSS, Flexbox y Grid
+
+3. Fase 3. Crear el catálogo de productos
+   Elegir los productos.
+   - Crear un array de objetos con los productos.
+   - Guardar nombre, precio, descripción e imagen.
+   - Recorrer el array con un bucle.
+   - Mostrar las tarjetas dinámicamente en HTML.
+   Conceptos: arrays, objetos, bucles y createElement
+
+4. Fase 4. Implementar el carrito
+   - Añadir productos al carrito.
+   - Evitar duplicados: si añadimos un producto existente, aumentar su cantidad.
+   - Mostrar los productos seleccionados.
+   - Permitir sumar y restar unidades.
+   - Eliminar productos cuando su cantidad llegue a cero.
+   - Calcular el subtotal de cada producto.
+   - Actualizar el total general automáticamente.
+   - Mostrar un mensaje cuando el carrito esté vacío.
+   Conceptos: eventos, arrays, objetos y funciones
+
+5. Fase 5. Crear el formulario de checkout
+   
+   El usuario podrá introducir sus datos de envío y pago.
+   
+   Datos personales y envío:
+   - Nombre y apellidos.
+   - DNI/NIE.
+   - Dirección.
+   - Código postal.
+   - Teléfono móvil.
+   Datos de pago simulado:
+   - Número de tarjeta.
+   - Fecha de caducidad.
+   - CVV.
+   También mostraremos el resumen del pedido antes de confirmar la compra.
+   Conceptos: formularios, inputs y eventos submit
+
+6. Fase 6. Programar las validaciones en JavaScript
+   
+   Crearemos funciones independientes para comprobar cada campo.
+   Campo	Validación
+   DNI	8 números y letra correcta
+   NIE	Formato español y letra correcta
+   Código postal	Exactamente 5 dígitos
+   Teléfono	9 dígitos
+   Tarjeta	Longitud/formato y algoritmo de Luhn
+   Caducidad	Formato MM/AA y fecha no caducada
+   CVV	3 o 4 dígitos
+   Las validaciones mostrarán mensajes de error junto a los campos correspondientes.
+   
+   Por ejemplo:
+   - «El DNI introducido no es válido».
+   - «El código postal debe tener 5 dígitos».
+   - «La tarjeta está caducada».
+   Conceptos: condicionales, expresiones regulares y funciones
+
+7. Fase 7. Simular el proceso de compra
+   
+   Cuando todos los datos sean correctos:
+   - Comprobar que el carrito no esté vacío.
+   - Mostrar un resumen del pedido.
+   - Simular el procesamiento del pago.
+   - Mostrar una pantalla de compra completada.
+   - Generar un número de pedido ficticio.
+   - Vaciar el carrito.
+   Conceptos: condiciones y manipulación del DOM
+   
+8. Fase 8. Pruebas y revisión final
+   
+   Comprobaremos cada funcionalidad:
+   - Añadir varios productos.
+   - Añadir repetidamente el mismo producto.
+   - Aumentar y reducir cantidades.
+   - Eliminar productos.
+   - Comprobar los cálculos del carrito.
+   - Introducir DNI/NIE incorrectos y correctos.
+   - Probar códigos postales y teléfonos.
+   - Probar tarjetas con números incorrectos.
+   - Probar fechas caducadas.
+   - Completar una compra correctamente.
+   - Comprobar que no se pueda comprar con el carrito vacío.
